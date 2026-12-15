@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="524" viewBox="0 0 768 524" role="img" aria-labelledby="title desc">
+  <title id="title">Moneyfile · Sample transaction</title>
+  <desc id="desc">The November 10 purchase at Cedar Hardware has two receipt lines. Home supplies cost $80 and studio tools cost $40.</desc>
+  <rect width="768" height="524" rx="15" fill="#171A18"/>
+  <path fill="#212522" d="M0 15Q0 0 15 0H753Q768 0 768 15V42H0Z"/>
+  <circle cx="25" cy="21" r="6" fill="#A1AA9C"/>
+  <circle cx="46" cy="21" r="6" fill="#A1AA9C"/>
+  <circle cx="67" cy="21" r="6" fill="#A1AA9C"/>
+  <g font-family="Menlo, Consolas, 'Liberation Mono', monospace" font-size="19">
+    <text x="384" y="27" fill="#F6F6F0" text-anchor="middle" font-size="16">moneyfile</text>
+    <text x="48" y="85" fill="#D8FA66" font-weight="bold">Transaction</text>
+    <path stroke="#A1AA9C" d="M48 101h672"/>
+    <text x="48" y="154" fill="#F6F6F0" font-weight="bold">Cedar Hardware</text>
+    <text x="624" y="154" fill="#F6F6F0" font-weight="bold">-$120.00</text>
+    <text x="48" y="200" fill="#F6F6F0">Date</text>
+    <text x="216" y="200" fill="#F6F6F0">2026-11-10</text>
+    <text x="48" y="223" fill="#F6F6F0">Account</text>
+    <text x="216" y="223" fill="#F6F6F0">Robinhood Gold Card</text>
+    <text x="48" y="269" fill="#D8FA66" font-weight="bold">Receipt split</text>
+    <text x="48" y="292" fill="#F6F6F0" font-weight="bold">Home supplies</text>
+    <text x="648" y="292" fill="#F6F6F0" font-weight="bold">$80.00</text>
+    <text x="72" y="315" fill="#A1AA9C">Uncategorized · Household</text>
+    <text x="48" y="338" fill="#F6F6F0" font-weight="bold">Studio tools</text>
+    <text x="648" y="338" fill="#F6F6F0" font-weight="bold">$40.00</text>
+    <text x="72" y="361" fill="#A1AA9C">Uncategorized · Business</text>
+    <text x="48" y="407" fill="#A1AA9C">Source</text>
+    <text x="216" y="407" fill="#A1AA9C">Robinhood · Purchase</text>
+    <text x="48" y="430" fill="#F6F6F0">Person</text>
+    <text x="216" y="430" fill="#F6F6F0">Alex</text>
+    <text x="48" y="453" fill="#F6F6F0">Card</text>
+    <text x="216" y="453" fill="#F6F6F0">•••• 0123</text>
+    <text x="48" y="499" fill="#A1AA9C">c category</text>
+    <text x="204" y="499" fill="#A1AA9C">n note</text>
+    <text x="312" y="499" fill="#A1AA9C">h history</text>
+    <text x="456" y="499" fill="#A1AA9C">Esc back</text>
+    <text x="588" y="499" fill="#A1AA9C">q quit</text>
+  </g>
+</svg>

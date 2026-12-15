@@ -1,0 +1,67 @@
+name: Cross-platform CLI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.14.0
+      - run: npm ci
+      - run: npm run package
+      - uses: actions/upload-artifact@v6
+        with:
+          name: moneyfile-package
+          path: |
+            dist/*.tgz
+            dist/*.tgz.sha256
+          if-no-files-found: error
+          retention-days: 7
+      - run: node fixtures/portable.mjs create
+      - uses: actions/upload-artifact@v6
+        with:
+          name: synthetic-ledger
+          path: synthetic.moneyfile
+          if-no-files-found: error
+          retention-days: 1
+
+  test:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.14.0
+      - run: npm ci
+      - run: npm test
+      - uses: actions/download-artifact@v7
+        with:
+          name: moneyfile-package
+          path: dist
+      - run: npm run test:package
+      - uses: actions/download-artifact@v7
+        with:
+          name: synthetic-ledger
+      - run: node fixtures/portable.mjs verify
+      - name: Native credential round trip
+        if: runner.os != 'Linux'
+        run: node fixtures/native-store.mjs
+      - name: Headless Secret Service round trip
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dbus-x11 gnome-keyring
+          dbus-run-session -- bash -euc '
+            unset DISPLAY WAYLAND_DISPLAY
+            printf %s "$(openssl rand -hex 32)" | gnome-keyring-daemon --unlock --components=secrets
+            node fixtures/native-store.mjs
+          '

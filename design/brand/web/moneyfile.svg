@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="763" height="161" viewBox="0 -36 763 161" role="img" aria-label="Moneyfile">
+  <title>Moneyfile</title>
+  <g fill="#212522">
+    <path d="M0 88V26Q0 0 26 0H102Q128 0 128 26V88H111V27Q111 16 100 16H72.5V88H55.5V16H28Q17 16 17 27V88Z"/>
+    <path transform="translate(145 0)" d="M28 89Q0 89 0 61V27Q0 -1 28 -1H50Q78 -1 78 27V61Q78 89 50 89ZM30 73H48Q61 73 61 60V28Q61 15 48 15H30Q17 15 17 28V60Q17 73 30 73Z"/>
+    <path transform="translate(240 0)" d="M0 88V26Q0 0 26 0H50Q76 0 76 26V88H59V27Q59 16 48 16H28Q17 16 17 27V88Z"/>
+    <path transform="translate(333 0)" d="M28 88Q0 88 0 60V27Q0 -1 28 -1H48Q75 -1 75 26V30Q75 51 54 51H17V59Q17 72 30 72H70V88ZM17 36H51Q58 36 58 29V27Q58 15 46 15H30Q17 15 17 28Z"/>
+    <path transform="translate(424 0)" d="M0 0H17V61Q17 72 28 72H58V0H75V98Q75 125 48 125H4V109H46Q58 109 58 97V88H26Q0 88 0 62Z"/>
+    <path transform="translate(516 0)" d="M0 0H15V-8Q15 -36 43 -36H64V-20H45Q32 -20 32 -7V0H61V16H32V88H15V16H0Z"/>
+    <path transform="translate(595 0)" d="M0 0H17V88H0Z"/>
+    <path transform="translate(595 0)" d="M-1.5 -32Q-1.5 -36 2.5 -36H14.5Q18.5 -36 18.5 -32V-20Q18.5 -16 14.5 -16H2.5Q-1.5 -16 -1.5 -20Z"/>
+    <path transform="translate(634 0)" d="M0 -36H17V61Q17 72 28 72H40V88H26Q0 88 0 62Z"/>
+    <path transform="translate(688 0)" d="M28 88Q0 88 0 60V27Q0 -1 28 -1H48Q75 -1 75 26V30Q75 51 54 51H17V59Q17 72 30 72H70V88ZM17 36H51Q58 36 58 29V27Q58 15 46 15H30Q17 15 17 28Z"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+# Keep the CLI shebang executable across Git and npm installations.
+*.mjs text eol=lf
+*.sql text eol=lf
+LICENSE text eol=lf
+
+# Preserve the terminal artwork and ship the same brand files on every OS.
+design/brand/README.md text eol=lf
+design/brand/terminal/* text eol=lf
+design/brand/**/*.svg text eol=lf
