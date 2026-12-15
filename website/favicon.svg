@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16" role="img" aria-label="Moneyfile">
+  <title>Moneyfile</title>
+  <style>
+    path { fill: #212522 }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #D8FA66 }
+    }
+  </style>
+  <g transform="translate(0 2)">
+    <path d="M0 12V4Q0 0 4 0H12Q16 0 16 4V12H13V4.5Q13 3 11.5 3H9.5V12H6.5V3H4.5Q3 3 3 4.5V12Z"/>
+  </g>
+</svg>
