@@ -19,14 +19,15 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="site.js?v=2" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
     <symbol id="github" viewBox="0 0 16 16">
       <path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
     </symbol>
@@ -49,7 +50,11 @@
           <h1 id="title">Your transactions.<br> Your rules.<br> <span>One file you own.</span></h1>
           <p>Organize your bank transactions with AI. Moneyfile saves your work on your computer, so you can switch AI without starting&nbsp;over.</p>
           <div class="actions">
-            <a class="primary" href="#start">Get started <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <div class="command">
+              <code>npm i -g moneyfile</code>
+              <button type="button" aria-label="Copy install command" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
+              <span role="status"></span>
+            </div>
             <a class="watch" href="assets/your-file.mp4" aria-haspopup="dialog">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5z"/></svg>
               Watch film <span>0:19</span>
@@ -148,20 +153,15 @@
     <section id="start" aria-labelledby="start-title">
       <div class="wrap split">
         <div>
-          <p class="label">Get started</p>
-          <h2 id="start-title">Try Moneyfile.</h2>
-          <p>Install and open Moneyfile in your terminal, then choose <strong>Explore a sample</strong>. You’ll get two months of fictional transactions to play with. No bank login required.</p>
-          <a class="inline" href="https://github.com/bouldlytyped/moneyfile#install">Read the installation guide <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <h2 id="start-title">Install Moneyfile.</h2>
+          <p>Run both commands in your terminal, then choose <strong>Create a new moneyfile</strong>.</p>
+          <a class="inline" href="https://github.com/bouldlytyped/moneyfile#install">Installation guide <svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
-        <div class="install">
-          <div class="terminal">
-            <div><span>Terminal</span>
-              <button type="button" id="copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span aria-live="polite">Copy</span></button>
-            </div>
-            <pre><code>npm i -g moneyfile
-moneyfile</code></pre>
-          </div>
-          <p>Pre-release · <a href="https://nodejs.org/">Node.js</a> 24 LTS (24.16+) or 26.1+ with npm.</p>
+        <div class="command">
+          <code>npm i -g moneyfile
+moneyfile</code>
+          <button type="button" aria-label="Copy install and launch commands" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          <span role="status"></span>
         </div>
       </div>
     </section>

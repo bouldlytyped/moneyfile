@@ -24,11 +24,11 @@ if (film.showModal) {
   })
 }
 
-const copy = document.querySelector('#copy')
-if (navigator.clipboard) {
+for (const block of document.querySelectorAll('.command')) {
+  const copy = block.querySelector('button')
+  const commands = block.querySelector('code')
+  const message = block.querySelector('[role="status"]')
   copy.hidden = false
-  const message = copy.querySelector('span')
-  const commands = document.querySelector('code')
   let reset
   copy.addEventListener('click', async () => {
     try {
@@ -39,7 +39,7 @@ if (navigator.clipboard) {
       message.textContent = 'Text selected'
     }
     clearTimeout(reset)
-    reset = setTimeout(() => { message.textContent = 'Copy' }, 2500)
+    reset = setTimeout(() => { message.textContent = '' }, 2000)
   })
 }
 
