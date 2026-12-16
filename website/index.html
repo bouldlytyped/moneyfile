@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moneyfile — Your bank transactions. In a file you own.</title>
-  <meta name="description" content="Sync bank transactions to a file on your computer. Organize them with AI and keep your rules when you switch agents. Open source under the MIT License.">
+  <title>Moneyfile — Your transactions. Your rules. One file you own.</title>
+  <meta name="description" content="Sync bank transactions to your computer and organize them with AI. Keep your history and rules in one file you own, even when you switch agents.">
   <meta name="theme-color" content="#151815">
   <link rel="canonical" href="https://moneyfile.org/">
-  <meta property="og:title" content="Moneyfile — Your bank transactions. In a file you own.">
+  <meta property="og:title" content="Moneyfile — Your transactions. Your rules. One file you own.">
   <meta property="og:description" content="Organize your finances with AI. Keep your history and rules in one file on your computer.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moneyfile.org/">
   <meta property="og:image" content="https://moneyfile.org/assets/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Moneyfile. Your bank transactions. In a file you own.">
+  <meta property="og:image:alt" content="Moneyfile. Your transactions. Your rules. One file you own.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
@@ -26,6 +26,7 @@
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
     <symbol id="github" viewBox="0 0 16 16">
       <path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
     </symbol>
@@ -45,8 +46,8 @@
     <section class="hero" aria-labelledby="title">
       <div class="wrap">
         <div class="intro">
-          <h1 id="title">Your bank<br> transactions.<br> <span>In a file you own.</span></h1>
-          <p>Moneyfile automatically syncs transactions to your computer. Organize them with AI. Keep your history and rules when you switch&nbsp;models.</p>
+          <h1 id="title">Your transactions.<br> Your rules.<br> <span>One file you own.</span></h1>
+          <p>Organize your bank transactions with AI. Moneyfile saves your work on your computer, so you can switch AI without starting&nbsp;over.</p>
           <div class="actions">
             <a class="primary" href="#start">Get started <svg aria-hidden="true"><use href="#next"/></svg></a>
             <a class="watch" href="assets/your-file.mp4" aria-haspopup="dialog">
@@ -63,37 +64,86 @@
         </div>
       </div>
     </section>
+
+    <section id="how" aria-label="How Moneyfile works">
+      <section class="step wrap split" aria-labelledby="sync">
+        <div>
+          <p class="number">01 <span>Bank sync</span></p>
+          <h2 id="sync">Sync your bank transactions <span>to a file you own.</span></h2>
+          <p>Connect your bank and turn on daily sync. New transactions go straight into a file on your computer. Back it up wherever you like.</p>
+        </div>
+        <figure class="feed" aria-label="Two purchases sync from your bank to family.moneyfile">
+          <div class="bank">
+            <div><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 10 14 3l12 7H2Zm4 3v8m5.3-8v8m5.4-8v8m5.3-8v8M2 25h24"/></svg>Your bank</div>
+            <div>Alder Market <span>−$58.20</span></div>
+            <div>Metro Rail <span>−$21.00</span></div>
+          </div>
+          <svg class="route" viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 8H18C54 8 34 40 64 40H100M0 72H18C54 72 34 40 64 40M91 31L100 40L91 49"/>
+          </svg>
+          <figcaption>
+            <img src="assets/file.svg" alt="" width="144" height="144">
+            family.moneyfile
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="step wrap split" aria-labelledby="organize">
+        <div>
+          <p class="number">02 <span>Rules</span></p>
+          <h2 id="organize">Organize it<br> <span>with AI.</span></h2>
+          <p>Your bank knows where you spent the money. You know what it was for. Tell your AI once and save the rules alongside your transactions.</p>
+        </div>
+        <div class="example rules">
+          <blockquote>“Alder Market is groceries.<br> Metro Rail is transit.”</blockquote>
+          <figure class="ledger">
+            <figcaption><img src="assets/file.svg" width="30" height="30" alt="">family.moneyfile <span>2 rules saved</span></figcaption>
+            <div class="rule">Alder Market <svg aria-hidden="true"><use href="#next"/></svg> Groceries <svg aria-label="Saved"><use href="#check"/></svg></div>
+            <div class="rule">Metro Rail <svg aria-hidden="true"><use href="#next"/></svg> Transit <svg aria-label="Saved"><use href="#check"/></svg></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="switch" aria-labelledby="change">
+        <div class="wrap">
+          <p class="number">03 <span>Switch</span></p>
+          <h2 id="change">Fire that AI. <span>Hire another.</span></h2>
+          <p>Leave the old chat behind. Your transactions and rules stay in the file.</p>
+          <div class="models" role="group" aria-label="Pick the next AI in this example" hidden>
+            <button type="button" aria-pressed="false" aria-controls="same-file">ChatGPT</button>
+            <button type="button" aria-pressed="false" aria-controls="same-file">Claude</button>
+            <button type="button" aria-pressed="true" aria-controls="same-file"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3m7 4h-3m3 6h-3M9 19v3m6-3v3M2 9h3m-3 6h3"/></svg>Local model</button>
+            <button type="button" aria-pressed="false" aria-controls="same-file">Gemini</button>
+            <button type="button" aria-pressed="false" aria-controls="same-file">Grok</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="same-file" class="step wrap split" aria-labelledby="continue" tabindex="-1">
+        <div>
+          <p class="number">04 <span>Same file</span></p>
+          <h2 id="continue">Point it at the same <span>organized file.</span></h2>
+          <p>Your saved rule puts the next Alder Market purchase in Groceries. Your new AI sees both trips. You only had to explain it once.</p>
+          <a class="inline" href="https://github.com/bouldlytyped/moneyfile#use-an-agent">How to give an agent access <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div class="example answer">
+          <blockquote>“How much have I spent on groceries?”</blockquote>
+          <figure class="ledger">
+            <figcaption><img src="assets/file.svg" width="30" height="30" alt="">family.moneyfile <span id="model-name" aria-live="polite">Local model</span></figcaption>
+            <div class="sum"><strong>$90.60</strong> Groceries</div>
+            <div class="purchase">Alder Market <span>−$58.20</span></div>
+            <div class="purchase">Alder Market <small>New</small> <span>−$32.40</span></div>
+          </figure>
+        </div>
+      </section>
+    </section>
+
     <ul class="features wrap" aria-label="Features">
       <li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 10 14 3l12 7H2Zm4 3v8m5.3-8v8m5.4-8v8m5.3-8v8M2 25h24"/></svg>Automatic bank sync</li>
       <li><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="12" width="18" height="13" rx="2"/><path d="M8.5 12V8a5.5 5.5 0 0 1 11 0v4M14 17v3"/></svg>Encrypted by default</li>
       <li><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="16" rx="2"/><path d="M2 24h24M9 9l3 3-3 3m6 0h4"/></svg>Works offline</li>
-      <li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m8 7-6 7 6 7m12-14 6 7-6 7M16.5 3 11.5 25"/></svg>Open source <span>·</span> MIT</li>
+      <li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m8 7-6 7 6 7m12-14 6 7-6 7M16.5 3 11.5 25"/></svg>Open source</li>
     </ul>
-
-    <section id="how" class="wrap split" aria-labelledby="how-title">
-      <div>
-        <p class="label">How it works</p>
-        <h2 id="how-title">Fire that AI.<br><span>Hire another.</span></h2>
-        <p>Tell your AI that Alder Market is where you buy groceries. Save that rule once. Moneyfile applies it to future purchases, even when your AI is offline.</p>
-        <p>Switch agents? Point the next one at the same organized file. Your rules and history are already there.</p>
-      </div>
-      <figure class="demo">
-        <figcaption><img src="assets/file.svg" width="28" height="28" alt="">family.moneyfile <span>Example</span></figcaption>
-        <div class="register">
-          <table>
-            <caption class="sr">Sample transactions and their categories</caption>
-            <thead><tr><th>Merchant</th><th>Amount</th><th>Category</th></tr></thead>
-            <tbody>
-              <tr><td>Metro Rail</td><td>−$21.00</td><td>Transit</td></tr>
-              <tr class="market"><td>Alder Market</td><td>−$58.20</td><td>Groceries</td></tr>
-              <tr><td>Elm Cinema</td><td>−$23.00</td><td>Movies</td></tr>
-            </tbody>
-          </table>
-          <div class="receipt" role="status" aria-atomic="true"><span class="agent">Saved rule</span><span class="report">Alder Market → Groceries</span></div>
-          <button type="button" class="advance" hidden><span></span> <svg aria-hidden="true"><use href="#next"/></svg></button>
-        </div>
-      </figure>
-    </section>
 
     <section id="start" aria-labelledby="start-title">
       <div class="wrap split">
@@ -132,7 +182,7 @@ node bin/moneyfile.mjs</code></pre>
 
   <footer class="wrap">
     <a href="#top"><img class="wordmark" src="assets/moneyfile.svg" width="763" height="161" alt="Moneyfile, back to top"></a>
-    <p>Open source. <a href="https://github.com/bouldlytyped/moneyfile/blob/main/LICENSE">MIT License.</a> Yours forever.</p>
+    <p>Open source. Yours forever.</p>
     <a class="inline" href="https://github.com/bouldlytyped/moneyfile">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
   </footer>
 

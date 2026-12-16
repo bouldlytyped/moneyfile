@@ -43,45 +43,32 @@ if (navigator.clipboard) {
   })
 }
 
-// Each step uses the same illustrative file. No accounts, chat or network calls.
-const steps = [
-  {
-    agent: 'You',
-    report: '“Always count Alder Market as groceries.”',
-    action: 'Save rule to file',
-    amount: '−$58.20',
-    category: 'Uncategorized',
-  },
-  {
-    agent: 'AI assistant',
-    report: 'Rule saved in family.moneyfile. Alder Market → Groceries.',
-    action: 'Switch to a local model',
-    amount: '−$58.20',
-    category: 'Groceries',
-  },
-  {
-    agent: 'Local model',
-    report: 'Your saved rule put a new $32.40 purchase from Alder Market in groceries.',
-    action: 'Replay example',
-    amount: '−$32.40',
-    category: 'Groceries',
-  },
-]
-const demo = document.querySelector('.demo')
-const advance = demo.querySelector('.advance')
-let current = 0
-function showStep() {
-  const step = steps[current]
-  const row = demo.querySelector('.market')
-  row.cells[1].textContent = step.amount
-  row.cells[2].textContent = step.category
-  demo.querySelector('.agent').textContent = step.agent
-  demo.querySelector('.report').textContent = step.report
-  advance.querySelector('span').textContent = step.action
+// Change only the assistant. The example file and its totals stay the same.
+const models = document.querySelector('.models')
+const modelName = document.getElementById('model-name')
+models.hidden = false
+for (const button of models.querySelectorAll('button')) {
+  button.addEventListener('click', () => {
+    models.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false')
+    button.setAttribute('aria-pressed', 'true')
+    modelName.textContent = button.textContent.trim()
+    const answer = document.getElementById('same-file')
+    answer.focus({ preventScroll: true })
+    answer.scrollIntoView({ block: 'center' })
+  })
 }
-showStep()
-advance.hidden = false
-advance.addEventListener('click', () => {
-  current = (current + 1) % steps.length
-  showStep()
-})
+
+// Give the second line the same small pause as the film. The full story is
+// visible by default, including when someone jumps straight past this panel.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      document.querySelector('#change span').animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        { delay: 550, duration: 120, fill: 'backwards' },
+      )
+      reveal.disconnect()
+    }
+  })
+  reveal.observe(document.getElementById('change'))
+}
