@@ -1,6 +1,6 @@
 # Moneyfile user guide
 
-[Install Moneyfile and try the sample](README.md#install) · [Security model](design/security-proposal.md) · [Sample data](fixtures/README.md)
+[Install Moneyfile](README.md#install) · [Security model](design/security-proposal.md) · [Sample data](fixtures/README.md)
 
 | I want to… | Start here |
 | --- | --- |
@@ -16,8 +16,6 @@ Run `moneyfile --help` for command syntax or `moneyfile describe COMMAND --json`
 
 ## Create a ledger
 
-On the welcome screen, choose **Create a new moneyfile**, **Open an existing moneyfile**, **Restore a backup** or **Explore a sample**. The [two-month sample](fixtures/README.md) includes a refund, a split receipt and a transfer. Press **q** to discard the sample and return. It uses invented data and leaves your selected file alone.
-
 Choose **Create a new moneyfile** to create an encrypted file. Encrypted files require Node.js 24 LTS (24.16+) or 26.1+. Set and confirm a passphrase of at least 12 characters. Save the recovery key separately and enter it once to confirm. Then choose how to unlock the file.
 
 - **Ask for my passphrase each time** is the default. Press Enter to keep it. The file stays open for this session.
@@ -26,6 +24,8 @@ Choose **Create a new moneyfile** to create an encrypted file. Encrypted files r
 You can also run `moneyfile init` from a terminal. Its auto-unlock prompt defaults to No.
 
 To use ordinary SQLite instead, explicitly run `moneyfile init --plain` (Node.js 22.14 or later). Neither form of `init` overwrites an existing file. Imports, syncs and edits never automatically create one. If you already have a file, check `moneyfile status` first.
+
+To look around without sharing financial records, choose **Explore a sample** on the welcome screen or under **Settings**. Press **q** on the sample’s home screen to discard the [two months of fictional activity](fixtures/README.md) and return. You can run `npx moneyfile` without a global install. Use the installed command for scheduled sync and Finder.
 
 Use a user-writable npm prefix on your PATH. If PowerShell blocks script shims, use `npm.cmd` and `moneyfile.cmd`. The JSON argument examples below use POSIX shell quoting. In PowerShell 7.3+ use the PowerShell shim or invoke Node directly for native argument passing. Older Windows shells and batch shims may strip embedded quotes.
 
