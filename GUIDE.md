@@ -615,6 +615,6 @@ Use a private directory on a local filesystem with SQLite locks, hard links and 
 
 ## Update or uninstall
 
-To update, finish active jobs, save a backup with `moneyfile backup`, and install the new archive using the [installation instructions](README.md#install). Run `moneyfile --version` and `moneyfile verify`. If the Node or CLI path changes, reinstall any Finder launcher and set up any scheduled sync again.
+To update, finish active jobs, save a backup with `moneyfile backup`, and run `npm i -g moneyfile@latest`. Run `moneyfile --version` and `moneyfile verify`. If the Node or CLI path changes, reinstall any Finder launcher and set up any scheduled sync again.
 
 Before uninstalling, run `moneyfile schedule off` for each file with daily sync. If retiring this computer, disconnect banks and run `moneyfile forget` for each file with saved access. Then run `npm uninstall --global moneyfile`. Your documents, backups and local settings remain. On macOS, remove any Finder launcher separately.

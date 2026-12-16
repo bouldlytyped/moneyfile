@@ -13,14 +13,14 @@ Your bank shows a $120 charge at Cedar Hardware. Only you know that $80 went to 
 
 **Pre-release** · macOS, Linux and Windows · [Node.js](https://nodejs.org/) 26.14 or later with npm
 
-Run these commands in the folder containing the pre-release archive.
+Install [Moneyfile from npm](https://www.npmjs.com/package/moneyfile) and open it in your terminal.
 
 ```sh
-npm install --global --include=optional --ignore-scripts ./moneyfile-0.1.0.tgz
+npm i -g moneyfile
 moneyfile
 ```
 
-From a source checkout, run `npm ci` and use `node bin/moneyfile.mjs` in place of `moneyfile`.
+For a quick look without a global install, run `npx moneyfile` and choose **Explore a sample**. Use the installed command for scheduled sync and Finder.
 
 On macOS, run [`moneyfile install-finder`](GUIDE.md#open-a-moneyfile-from-finder) to open files by double-clicking and show the Moneyfile icon on documents and backups. Run it again after an update to refresh the icons.
 
@@ -68,6 +68,6 @@ To [move or rename your file](GUIDE.md#choose-a-file), use **Settings → Move o
 
 ## Development
 
-After `npm ci`, run `npm test`. Use `npm run package` to build the archive and checksum in `dist/`, then `npm run test:package` to test an isolated install.
+From a source checkout, run `npm ci` and use `node bin/moneyfile.mjs` in place of `moneyfile`. Run `npm test` to check your changes. Use `npm run package` to build the archive and checksum in `dist/`, then `npm run test:package` to test an isolated install.
 
 [User guide](GUIDE.md) · [Update or uninstall](GUIDE.md#update-or-uninstall) · [Design](DESIGN.md) · [Brand assets](design/brand/README.md) · [Security model](design/security-proposal.md) · [MIT License](LICENSE)
