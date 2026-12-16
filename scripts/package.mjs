@@ -11,7 +11,10 @@ import lock from "../package-lock.json" with {type:"json"};
 const output = resolve("dist");
 const stage = mkdtempSync(join(tmpdir(),"moneyfile-package-"));
 try {
-  const {files,scripts,...pkg} = manifest;
+  // Only the allowlisted archive is publishable. Keep npm publish disabled in the checkout.
+  const {files,scripts,private:privateCheckout,...pkg} = manifest;
+  assert.equal(privateCheckout,true);
+  assert.equal(pkg.name,"moneyfile");
   for (const field of ["name","version","license","dependencies","engines","bin"]) {
     assert.deepEqual(lock.packages[""][field],pkg[field],"Update package-lock.json for "+field);
   }

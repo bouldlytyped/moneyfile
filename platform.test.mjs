@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { credential } from "./book/credentials.mjs";
-import { dataDirectory, writeLocal } from "./book/platform.mjs";
+import { dataDirectory, windowsTool, writeLocal } from "./book/platform.mjs";
 import { createLedger } from "./book/store.mjs";
 import { backupBook } from "./book/backup.mjs";
 import { openBrowser } from "./bank-mcp.mjs";
@@ -130,8 +130,12 @@ test("publication is private, exclusive and cleans up staging in Unicode directo
   if (process.platform !== "win32") {
     for (const path of [file,copy,pin,folder]) assert.equal(statSync(path).mode & 0o077,0);
   } else {
-    const acl = spawnSync("powershell.exe", ["-NoProfile","-NonInteractive","-Command",
-      "(Get-Acl -LiteralPath $env:TEST_FILE).Access.Count"], {env:{...process.env,TEST_FILE:file},encoding:"utf8"});
+    // Read explicit and inherited rules without depending on Get-Acl module autoloading.
+    const shell = windowsTool("WindowsPowerShell","v1.0","powershell.exe");
+    const acl = spawnSync(shell, ["-NoProfile","-NonInteractive","-Command",
+      "[IO.File]::GetAccessControl($env:TEST_FILE).GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]).Count"],
+      {env:{...process.env,TEST_FILE:file},encoding:"utf8"});
+    assert.equal(acl.status,0,acl.stderr);
     assert.equal(acl.stdout.trim(),"1",acl.stderr);
   }
 });

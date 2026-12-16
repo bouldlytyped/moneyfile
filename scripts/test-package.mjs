@@ -36,7 +36,13 @@ try {
   npm("install","--include=optional",archive);
   const installed = join(npm("root"),manifest.name);
   assert.ok(installed.startsWith(prefix));
-  assert.equal(JSON.parse(readFileSync(join(installed,"package.json"),"utf8")).license,"MIT");
+  const pkg = JSON.parse(readFileSync(join(installed,"package.json"),"utf8"));
+  assert.equal(pkg.name,"moneyfile");
+  assert.equal(pkg.version,manifest.version);
+  assert.equal(pkg.bin.moneyfile,"bin/moneyfile.mjs");
+  assert.equal(pkg.private,undefined);
+  assert.equal(pkg.scripts,undefined);
+  assert.equal(pkg.license,"MIT");
   assert.deepEqual(readFileSync(join(installed,"LICENSE")),readFileSync("LICENSE"));
   for (const file of manifest.files.filter(file=>file.startsWith("design/brand/"))) {
     assert.deepEqual(readFileSync(join(installed,file)),readFileSync(file),file);

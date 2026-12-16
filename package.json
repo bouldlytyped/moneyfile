@@ -4,6 +4,7 @@
   "private": true,
   "license": "MIT",
   "description": "A local personal finance ledger with a terminal interface and a JSON CLI for agents.",
+  "homepage": "https://moneyfile.org/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/bouldlytyped/moneyfile.git"

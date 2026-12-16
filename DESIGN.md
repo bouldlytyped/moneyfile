@@ -12,7 +12,9 @@ This document records design decisions and intended extensions. For current comm
 
 The pre-release installation unit is a versioned npm archive. People and agents get the same command outside the source checkout. A global installation gives the Finder launcher and scheduled worker paths that survive removing the checkout. The CLI reports its package version separately from the JSON contract and ledger schema versions. Installing, updating and removing the package leave financial records and authorizations under the user's control.
 
-The [package builder](scripts/package.mjs) stages only the files listed in the manifest and ships the dependency lock as an npm shrinkwrap. This keeps local statements, ledgers and development files out of the archive and lets each OS install its own credential binding. The [installation check](scripts/test-package.mjs) runs from a temporary home and prefix, so a missing runtime file or dependency cannot fall back to the checkout. CI tests one archive across all three operating systems. The source and archive remain marked private pending a decision to publish to a registry.
+The [package builder](scripts/package.mjs) stages only the files listed in the manifest and ships the dependency lock as an npm shrinkwrap. This keeps local statements, ledgers and development files out of the archive and lets each OS install its own credential binding. The [installation check](scripts/test-package.mjs) runs from a temporary home and prefix, so a missing runtime file or dependency cannot fall back to the checkout. CI tests one archive across all three operating systems.
+
+The checkout keeps `private: true` to guard against accidental publication. Only the staged archive omits that flag and the development scripts. Publish the tested archive under the unscoped npm name `moneyfile` so its package name and installed command match.
 
 ### Why SQLite
 

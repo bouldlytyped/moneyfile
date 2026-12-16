@@ -313,10 +313,12 @@ test("Gold Card balance counts on the New York evening it was observed", t => {
 
 test("automatic transfers require unique two-sided evidence and respect corrections and unlinking",t=>{
   const dir=mkdtempSync(join(tmpdir(),"moneyfile-transfer-"));
-  t.after(()=>rmSync(dir,{recursive:true,force:true}));
   const path=join(dir,"test.moneyfile");
   const db=createLedger(path);
-  t.after(()=>db.close());
+  t.after(()=>{
+    db.close();
+    rmSync(dir,{recursive:true,force:true});
+  });
   const bank=(id,rows)=>({id,name:id,kind:"checking",rows:new Map(rows.map(([key,day,amount,type="INTERNAL_TRANSFER"])=>
     [key,{date:"2026-11-"+day+"T16:00:00Z",type,merchant:"Example",status:"POSTED",amount:String(amount)}]))});
   const source=bank("Checking",[["single","02",-60],["ambiguous","03",-40],["ach","04",-50,"ACH"],
