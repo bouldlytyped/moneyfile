@@ -28,7 +28,7 @@ export function isProtected(db) {
 function requireMemorySQLite() {
   if (!DatabaseSync.prototype.deserialize || !DatabaseSync.prototype.serialize)
     throw new Error(
-      "Protected moneyfiles require Node.js with SQLite serialize and deserialize support. Use Node.js 26.14 or newer.",
+      "Encrypted moneyfiles require SQLite serialization. Use Node.js 24 LTS (24.16+) or 26.1+.",
     );
 }
 

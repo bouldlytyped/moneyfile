@@ -18,7 +18,7 @@ Run `moneyfile --help` for command syntax or `moneyfile describe COMMAND --json`
 
 On the welcome screen, choose **Create a new moneyfile**, **Open an existing moneyfile**, **Restore a backup** or **Explore a sample**. The [two-month sample](fixtures/README.md) includes a refund, a split receipt and a transfer. Press **q** to discard the sample and return. It uses invented data and leaves your selected file alone.
 
-Choose **Create a new moneyfile** to create an encrypted file. Set and confirm a passphrase of at least 12 characters. Save the recovery key separately and enter it once to confirm. Then choose how to unlock the file.
+Choose **Create a new moneyfile** to create an encrypted file. Encrypted files require Node.js 24 LTS (24.16+) or 26.1+. Set and confirm a passphrase of at least 12 characters. Save the recovery key separately and enter it once to confirm. Then choose how to unlock the file.
 
 - **Ask for my passphrase each time** is the default. Press Enter to keep it. The file stays open for this session.
 - **Automatically unlock on this computer** saves a local key. Agents and apps with the file and key can read and edit the entire moneyfile. You can [schedule daily sync](#automatic-daily-sync) separately.

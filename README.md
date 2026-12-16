@@ -11,7 +11,7 @@ Your bank shows a $120 charge at Cedar Hardware. Only you know that $80 went to 
 
 ## Install
 
-**Pre-release** · macOS, Linux and Windows · [Node.js](https://nodejs.org/) 26.14 or later with npm
+**Pre-release** · macOS, Linux and Windows · [Node.js](https://nodejs.org/) 24 LTS (24.16+) or 26.1+ with npm
 
 Install [Moneyfile from npm](https://www.npmjs.com/package/moneyfile) and open it in your terminal.
 
